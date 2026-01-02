@@ -3,25 +3,116 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://zlkwmsuqqiiktfemddvk.supabase.co" />
-    <link rel="dns-prefetch" href="https://zlkwmsuqqiiktfemddvk.supabase.co" />
-    <title>My Trae Project</title>
-    <script type="module" crossorigin src="/assets/index-D97xWnZp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DdbHufnS.css">
+    <title>Trae Badge Plugin</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0c111d 0%, #1c2c44 50%, #0c111d 100%);
+        color: #e9eef7;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+      }
+      .card {
+        max-width: 680px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(12px);
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+        letter-spacing: -0.4px;
+      }
+      p {
+        margin: 0 0 16px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d9e3f5;
+        font-weight: 600;
+        letter-spacing: 0.1px;
+      }
+      .list {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .list li {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+  align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .bullet {
+        height: 24px;
+        width: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #32f08c, #12c672);
+        color: #0c111d;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 13px;
+        color: #94a3b8;
+        text-align: right;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-  
+    <div id="root">
+      <div class="card">
+        <span class="pill">Demo del Trae Badge Plugin</span>
+        <h1>Badge autosuficiente en 3 fases</h1>
+        <p>
+          Esta página carga el plugin en tres pasos: detección de tema,
+          creación del badge e inicialización. El badge aparece en la esquina,
+          adapta su tema al fondo y se puede cerrar.
+        </p>
+        <ul class="list">
+          <li><span class="bullet">1</span><span>Detecta el color de fondo y elige tema claro u oscuro.</span></li>
+          <li><span class="bullet">2</span><span>Construye el badge con logos, iconos y eventos.</span></li>
+          <li><span class="bullet">3</span><span>Inyecta estilos y gestiona el ciclo de vida (init/destroy/recreate).</span></li>
+        </ul>
+        <footer>Tip: cierra el badge con la “X” o haz click para abrir Trae.</footer>
+      </div>
+                  </div>
+
     <!-- FASE 1: Detección de Tema -->
-    <script src="/src/phase1-theme-detection.js"></script>
-    
+    <script src="./src/phase1-theme-detection.js"></script>
+
     <!-- FASE 2: Creación del Badge -->
-    <script src="/src/phase2-badge-creation.js"></script>
-    
+    <script src="./src/phase2-badge-creation.js"></script>
+
     <!-- FASE 3: Inicialización y Gestión -->
-    <script src="/src/phase3-badge-init.js"></script>
-        
+    <script src="./src/phase3-badge-init.js"></script>
 </body>
 </html>
